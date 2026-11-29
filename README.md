@@ -11,6 +11,13 @@ Loja virtual de material de laboratório, feita em Angular, com temática Breaki
 | Gabriel Rossi | 2040482422003 |
 | Lucas Costa | 2040482422042 |
 
+## Estrutura
+
+```
+frontend/   app Angular (deploy no GitHub Pages)
+backend/    API Spring Boot (em breve)
+```
+
 ## Funcionalidades
 
 - Vitrine de produtos com destaque e preço promocional
@@ -22,6 +29,7 @@ Loja virtual de material de laboratório, feita em Angular, com temática Breaki
 ## Como rodar
 
 ```bash
+cd frontend
 npm install
 npm start
 ```
@@ -31,7 +39,8 @@ Depois abra `http://localhost:4200/`.
 ## Build
 
 ```bash
+cd frontend
 npm run build
 ```
 
-Os arquivos gerados ficam em `dist/`.
+Os arquivos gerados ficam em `frontend/dist/`.
