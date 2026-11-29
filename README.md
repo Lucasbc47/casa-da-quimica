@@ -15,7 +15,7 @@ Loja virtual de material de laboratório, feita em Angular, com temática Breaki
 
 ```
 frontend/   app Angular (deploy no GitHub Pages)
-backend/    API Spring Boot (em breve)
+backend/    API Spring Boot (porta 8081)
 ```
 
 ## Funcionalidades
@@ -44,3 +44,12 @@ npm run build
 ```
 
 Os arquivos gerados ficam em `frontend/dist/`.
+
+## Backend
+
+```bash
+cd backend
+./mvnw spring-boot:run
+```
+
+A API sobe em `http://localhost:8081/api/...` (no Windows: `mvnw.cmd spring-boot:run`).
