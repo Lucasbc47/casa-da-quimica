@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { providersDeTeste } from '../testing';
 import { Reenvio } from './reenvio';
 
 describe('Reenvio', () => {
@@ -8,6 +9,7 @@ describe('Reenvio', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Reenvio],
+      providers: providersDeTeste,
     }).compileComponents();
 
     fixture = TestBed.createComponent(Reenvio);

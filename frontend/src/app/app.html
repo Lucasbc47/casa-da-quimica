@@ -15,9 +15,13 @@
             {{ cesta.quantidadeTotal() }}
           </span>
         </a>
-        <a routerLink="/login" class="icone-topo" title="Entrar / Cadastro">
+        <a [routerLink]="clienteService.logado() ? '/pedidos' : '/login'" class="icone-topo"
+          [title]="clienteService.logado() ? 'Meus pedidos' : 'Entrar / Cadastro'">
           <i class="bi bi-person-circle"></i>
         </a>
+        <div class="small mt-1 text-truncate" *ngIf="clienteService.logado() as cliente">
+          Olá, {{ cliente.nome.split(' ')[0] }}
+        </div>
       </div>
 
       <div class="col-12 col-md-6 order-md-2">
@@ -48,12 +52,22 @@
           <li class="nav-item">
             <a class="nav-link" routerLink="/cesta" routerLinkActive="active">Cesta</a>
           </li>
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/login" routerLinkActive="active">Entrar</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/cadastro" routerLinkActive="active">Cadastro</a>
-          </li>
+          <ng-container *ngIf="!clienteService.logado()">
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/login" routerLinkActive="active">Entrar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/cadastro" routerLinkActive="active">Cadastro</a>
+            </li>
+          </ng-container>
+          <ng-container *ngIf="clienteService.logado()">
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/pedidos" routerLinkActive="active">Meus pedidos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" (click)="$event.preventDefault(); sair()">Sair</a>
+            </li>
+          </ng-container>
         </ul>
       </div>
     </div>

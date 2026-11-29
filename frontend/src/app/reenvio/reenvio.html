@@ -1,14 +1,36 @@
-<div class="alert alert-success mb-0" *ngIf="enviado">
-  Pronto! Se <strong>{{ email }}</strong> estiver cadastrado, você vai receber um link para criar
-  uma nova senha.
-</div>
+<div class="alert alert-danger" *ngIf="erro()">{{ erro() }}</div>
 
-<form #f="ngForm" (ngSubmit)="enviar(f)" [class.was-validated]="f.submitted" novalidate *ngIf="!enviado">
+<form #f="ngForm" (ngSubmit)="enviar(f)" [class.was-validated]="f.submitted" novalidate
+  *ngIf="etapa() === 'email'">
   <label for="txtEmailReenvio" class="form-label">Informe o seu e-mail</label>
   <div class="input-group has-validation">
     <input type="email" class="form-control" id="txtEmailReenvio" name="email"
       [(ngModel)]="email" placeholder="seu@email.com" required email />
-    <button class="btn btn-lab" type="submit">OK</button>
+    <button class="btn btn-lab" type="submit" [disabled]="enviando()">OK</button>
     <div class="invalid-feedback">Informe um e-mail válido.</div>
   </div>
 </form>
+
+<ng-container *ngIf="etapa() === 'novaSenha'">
+  <div class="alert alert-info">{{ mensagem() }}</div>
+
+  <form #f2="ngForm" (ngSubmit)="trocarSenha(f2)" [class.was-validated]="f2.submitted" novalidate>
+    <div class="mb-3">
+      <label for="txtSenhaTemp" class="form-label">Senha temporária</label>
+      <input type="password" class="form-control" id="txtSenhaTemp" name="senhaTemporaria"
+        [(ngModel)]="senhaTemporaria" required />
+      <div class="invalid-feedback">Informe a senha temporária.</div>
+    </div>
+    <div class="mb-3">
+      <label for="txtNovaSenha" class="form-label">Nova senha</label>
+      <input type="password" class="form-control" id="txtNovaSenha" name="novaSenha"
+        [(ngModel)]="novaSenha" required pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}" />
+      <div class="invalid-feedback">Mínimo 8 caracteres, com letra maiúscula, minúscula e número.</div>
+    </div>
+    <button class="btn btn-lab w-100" type="submit" [disabled]="enviando()">Salvar nova senha</button>
+  </form>
+</ng-container>
+
+<div class="alert alert-success mb-0" *ngIf="etapa() === 'concluido'">
+  {{ mensagem() }} Já pode entrar com a nova senha.
+</div>
