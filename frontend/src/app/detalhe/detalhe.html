@@ -1,9 +1,15 @@
-<div class="alert alert-warning" *ngIf="!produto">
+<div class="text-center text-muted py-5" *ngIf="carregando()">
+  <div class="spinner-border text-success" role="status"></div>
+</div>
+
+<div class="alert alert-danger" *ngIf="erro()">{{ erro() }}</div>
+
+<div class="alert alert-warning" *ngIf="!carregando() && !erro() && !produto()">
   <strong>Ops!</strong> Produto não encontrado.
   <a routerLink="/vitrine" class="alert-link">Voltar para a vitrine</a>
 </div>
 
-<div class="caixa" *ngIf="produto">
+<div class="caixa" *ngIf="produto() as produto">
   <div class="row g-4">
     <div class="col-12 col-md-5">
       <div class="foto-produto">
@@ -17,11 +23,11 @@
       <span class="badge text-bg-warning mb-2" *ngIf="produto.destaque > 0">Destaque</span>
       <p>{{ produto.descritivo }}</p>
 
-      <div *ngIf="produto.promo > 0">
+      <div *ngIf="produto.valorPromo > 0">
         <div class="preco-antigo">de {{ produto.valor | currency: 'BRL' }}</div>
-        <div class="preco fs-3">por {{ produto.promo | currency: 'BRL' }}</div>
+        <div class="preco fs-3">por {{ produto.valorPromo | currency: 'BRL' }}</div>
       </div>
-      <div *ngIf="produto.promo <= 0">
+      <div *ngIf="produto.valorPromo <= 0">
         <div class="preco fs-3">{{ produto.valor | currency: 'BRL' }}</div>
       </div>
 

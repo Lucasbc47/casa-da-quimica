@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { providersDeTeste } from '../testing';
 import { Vitrine } from './vitrine';
 
 describe('Vitrine', () => {
@@ -8,6 +9,7 @@ describe('Vitrine', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Vitrine],
+      providers: providersDeTeste,
     }).compileComponents();
 
     fixture = TestBed.createComponent(Vitrine);

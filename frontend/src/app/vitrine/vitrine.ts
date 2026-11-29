@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
+import { mensagemErro } from '../api';
 import { Produto } from '../model/produto';
 import { ProdutoService } from '../service/produto.service';
 import { CestaService } from '../service/cesta.service';
@@ -12,14 +14,25 @@ import { CestaService } from '../service/cesta.service';
   templateUrl: './vitrine.html',
 })
 export class Vitrine {
-  lista: Produto[] = [];
+  lista = signal<Produto[]>([]);
+  carregando = signal(true);
+  erro = signal('');
 
   constructor(
     private produtoService: ProdutoService,
     private cesta: CestaService,
     private router: Router,
   ) {
-    this.lista = this.produtoService.listar();
+    this.produtoService.carregarVitrine().subscribe({
+      next: (produtos) => {
+        this.lista.set(produtos);
+        this.carregando.set(false);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.erro.set(mensagemErro(err));
+        this.carregando.set(false);
+      },
+    });
   }
 
   comprar(produto: Produto) {

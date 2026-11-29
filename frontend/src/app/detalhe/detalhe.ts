@@ -1,6 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { mensagemErro } from '../api';
 import { Produto } from '../model/produto';
 import { ProdutoService } from '../service/produto.service';
 import { CestaService } from '../service/cesta.service';
@@ -12,7 +14,9 @@ import { CestaService } from '../service/cesta.service';
   templateUrl: './detalhe.html',
 })
 export class Detalhe implements OnInit {
-  produto?: Produto;
+  produto = signal<Produto | null>(null);
+  carregando = signal(true);
+  erro = signal('');
 
   constructor(
     private route: ActivatedRoute,
@@ -23,12 +27,25 @@ export class Detalhe implements OnInit {
 
   ngOnInit() {
     const codigo = Number(this.route.snapshot.paramMap.get('codigo'));
-    this.produto = this.produtoService.buscarPorCodigo(codigo);
+    this.produtoService.carregar(codigo).subscribe({
+      next: (produto) => {
+        this.produto.set(produto);
+        this.carregando.set(false);
+      },
+      error: (err: HttpErrorResponse) => {
+        // 404 cai no aviso "Produto não encontrado"; outros erros mostram a mensagem
+        if (err.status !== 404) {
+          this.erro.set(mensagemErro(err));
+        }
+        this.carregando.set(false);
+      },
+    });
   }
 
   comprar() {
-    if (this.produto) {
-      this.cesta.adicionar(this.produto);
+    const produto = this.produto();
+    if (produto) {
+      this.cesta.adicionar(produto);
       this.router.navigate(['/cesta']);
     }
   }
