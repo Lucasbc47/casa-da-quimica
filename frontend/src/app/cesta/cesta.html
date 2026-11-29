@@ -56,12 +56,33 @@
       </table>
     </div>
 
+    <!-- Dados de entrega: só aparecem para quem está logado -->
+    <div class="row g-3 mb-3" *ngIf="clienteService.logado()">
+      <div class="col-12 col-md-7">
+        <label for="txtEntrega" class="form-label">Endereço de entrega</label>
+        <input type="text" class="form-control" id="txtEntrega" name="entrega" [(ngModel)]="entrega"
+          placeholder="Rua, número, bairro e cidade" />
+      </div>
+      <div class="col-12 col-md-5">
+        <label for="txtObs" class="form-label">Observação <small class="text-muted">(opcional)</small></label>
+        <input type="text" class="form-control" id="txtObs" name="obs" [(ngModel)]="obs"
+          placeholder="Ex.: deixar na portaria" />
+      </div>
+    </div>
+
+    <div class="alert alert-info" *ngIf="!clienteService.logado()">
+      Para finalizar, <a routerLink="/login" [queryParams]="{ voltar: 'cesta' }" class="alert-link">entre na sua conta</a>.
+    </div>
+
+    <div class="alert alert-danger" *ngIf="erro()">{{ erro() }}</div>
+
     <div class="d-flex flex-column flex-sm-row justify-content-between gap-2">
       <button class="btn btn-outline-danger" (click)="limpar()">
         <i class="bi bi-trash"></i> Limpar cesta
       </button>
-      <button class="btn btn-lab btn-lg" (click)="finalizar()">
-        <i class="bi bi-check2-circle"></i> Finalizar
+      <button class="btn btn-lab btn-lg" (click)="finalizar()" [disabled]="enviando()">
+        <span class="spinner-border spinner-border-sm me-1" *ngIf="enviando()"></span>
+        <i class="bi bi-check2-circle" *ngIf="!enviando()"></i> Finalizar
       </button>
     </div>
   </div>
