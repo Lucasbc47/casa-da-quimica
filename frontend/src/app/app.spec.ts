@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { providersDeTeste } from './testing';
+import { providersDeTeste } from './shared/testing';
 import { App } from './app';
 
 describe('App', () => {

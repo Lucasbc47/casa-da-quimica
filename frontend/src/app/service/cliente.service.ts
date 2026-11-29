@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
-import { API_URL } from '../api';
+import { API_URL } from '../shared/api';
 import { Cliente } from '../model/cliente';
 
 @Injectable({ providedIn: 'root' })

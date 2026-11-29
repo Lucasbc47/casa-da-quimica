@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
-import { Barrabusca } from './barrabusca/barrabusca';
+import { Barrabusca } from './components/barrabusca/barrabusca';
 import { CestaService } from './service/cesta.service';
 import { ClienteService } from './service/cliente.service';
 
