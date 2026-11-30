@@ -1,0 +1,39 @@
+<div class="caixa">
+  <h3 class="mb-1"><i class="bi bi-receipt"></i> Meus pedidos</h3>
+  <p class="text-muted" *ngIf="clienteService.logado() as cliente">Pedidos de {{ cliente.nome }}</p>
+
+  <div class="text-center text-muted py-4" *ngIf="carregando()">
+    <div class="spinner-border text-success" role="status"></div>
+  </div>
+
+  <div class="alert alert-danger" *ngIf="erro()">{{ erro() }}</div>
+
+  <div class="alert alert-info mb-0" *ngIf="!carregando() && !erro() && lista().length <= 0">
+    Você ainda não fez nenhum pedido. <a routerLink="/vitrine" class="alert-link">Ir para a vitrine</a>
+  </div>
+
+  <div class="table-responsive" *ngIf="lista().length > 0">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Pedido</th>
+          <th>Data</th>
+          <th class="text-center">Itens</th>
+          <th class="text-end">Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let pedido of lista()">
+          <td><strong>#{{ pedido.codigoPedido }}</strong></td>
+          <td class="text-nowrap">{{ pedido.dataPedido | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td class="text-center">{{ quantidadeItens(pedido) }}</td>
+          <td class="text-end text-nowrap preco">{{ pedido.valorTotal | currency: 'BRL' }}</td>
+          <td class="text-end">
+            <a [routerLink]="['/pedido', pedido.codigoPedido]" class="btn btn-sm btn-outline-secondary">Ver</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

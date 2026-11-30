@@ -47,7 +47,7 @@ export class CestaService {
 
   precoItem(item: ItemCesta): number {
     const p = item.produto;
-    return (p.promo > 0 ? p.promo : p.valor) * item.quantidade;
+    return (p.valorPromo > 0 ? p.valorPromo : p.valor) * item.quantidade;
   }
 
   total(): number {

@@ -5,6 +5,6 @@ export class Produto {
   descritivo: string = '';
   quantidade: number = 0;
   valor: number = 0;
-  promo: number = 0;
+  valorPromo: number = 0;
   destaque: number = 0;
 }
