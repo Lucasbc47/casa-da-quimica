@@ -4,7 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { mensagemErro } from '../../shared/api';
-import { formatarCpf } from '../../shared/mascara';
+import { formatarCpf, formatarTelefone } from '../../shared/mascara';
 import { Cliente } from '../../model/cliente';
 import { ClienteService } from '../../service/cliente.service';
 
@@ -32,6 +32,11 @@ export class Cadastro {
   mascararCpf(input: HTMLInputElement, valor: string) {
     this.cliente.documento = formatarCpf(valor);
     input.value = this.cliente.documento;
+  }
+
+  mascararTelefone(input: HTMLInputElement, valor: string) {
+    this.cliente.telefone = formatarTelefone(valor);
+    input.value = this.cliente.telefone;
   }
 
   cadastrar(f: NgForm) {

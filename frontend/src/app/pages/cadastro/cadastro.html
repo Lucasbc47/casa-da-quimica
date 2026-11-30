@@ -54,8 +54,9 @@
       <div class="col-12 col-md-6">
         <label for="txtTelefone" class="form-label">Telefone</label>
         <input type="tel" class="form-control" id="txtTelefone" name="telefone"
-          [(ngModel)]="cliente.telefone" placeholder="(11) 91234-5678" required
-          pattern="\(?\d{2}\)?\s?\d{4,5}-?\d{4}" />
+          [ngModel]="cliente.telefone" (ngModelChange)="mascararTelefone(txtTelefone, $event)" #txtTelefone
+          placeholder="(11) 91234-5678" inputmode="numeric" maxlength="15" required
+          pattern="\(\d{2}\) \d{4,5}-\d{4}" />
         <div class="invalid-feedback">Telefone no formato (11) 91234-5678.</div>
       </div>
 
