@@ -1,5 +1,7 @@
 # Casa da Química
 
+![Casa da Química](docs/capa.png)
+
 Loja virtual de material de laboratório com temática Breaking Bad: frontend em Angular e API RESTful em Spring Boot com banco de dados.
 Feito para a matéria de Programação Web (FATEC - ADS).
 
@@ -51,7 +53,7 @@ São dois terminais, um para cada parte.
 
 ```bash
 cd backend
-./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
+./mvnw spring-boot:run
 ```
 
 **2. Frontend:**
