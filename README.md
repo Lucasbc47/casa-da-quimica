@@ -1,5 +1,7 @@
 # Casa da Química
 
+![Casa da Química](docs/capa.png)
+
 Loja virtual de material de laboratório com temática Breaking Bad: frontend em Angular e API RESTful em Spring Boot com banco de dados.
 Feito para a matéria de Programação Web (FATEC - ADS).
 
