@@ -4,6 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { mensagemErro } from '../../shared/api';
+import { formatarCpf } from '../../shared/mascara';
 import { Cliente } from '../../model/cliente';
 import { ClienteService } from '../../service/cliente.service';
 
@@ -24,6 +25,13 @@ export class Cadastro {
 
   senhasDiferentes(): boolean {
     return this.confirmaSenha !== '' && this.confirmaSenha !== this.cliente.senha;
+  }
+
+  // Reescreve o valor do input na hora, senão o ngModel não atualiza a tela
+  // quando o valor formatado é igual ao anterior (ex.: digitou uma letra).
+  mascararCpf(input: HTMLInputElement, valor: string) {
+    this.cliente.documento = formatarCpf(valor);
+    input.value = this.cliente.documento;
   }
 
   cadastrar(f: NgForm) {

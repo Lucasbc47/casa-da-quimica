@@ -45,8 +45,9 @@
       <div class="col-12 col-md-6">
         <label for="txtDocumento" class="form-label">CPF</label>
         <input type="text" class="form-control" id="txtDocumento" name="documento"
-          [(ngModel)]="cliente.documento" placeholder="000.000.000-00" required
-          pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}" />
+          [ngModel]="cliente.documento" (ngModelChange)="mascararCpf(txtDocumento, $event)" #txtDocumento
+          placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required
+          pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" />
         <div class="invalid-feedback">CPF no formato 000.000.000-00.</div>
       </div>
 
