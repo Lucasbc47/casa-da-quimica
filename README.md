@@ -51,7 +51,7 @@ São dois terminais, um para cada parte.
 
 ```bash
 cd backend
-./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
+./mvnw spring-boot:run
 ```
 
 **2. Frontend:**
